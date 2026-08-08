@@ -2,8 +2,11 @@
 # محرك التحقق متعدد اللغات
 
 # Core dependencies
-# No external dependencies required - pure Python stdlib
-# لا توجد تبعيات خارجية - مكتبة Python القياسية فقط
+# التبعيات الأساسية
+
+# Neural verification (PyTorch)
+torch>=2.0.0
+numpy>=1.24.0
 
 # Testing (optional)
 pytest>=7.4.0

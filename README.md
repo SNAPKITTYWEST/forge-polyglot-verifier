@@ -6,6 +6,10 @@
 
 ---
 
+![FORGE Architecture](docs/architecture.svg)
+
+---
+
 ## ما هذا | What This Is
 
 **FORGE** is a multi-lingual formal verification engine that operates in **3 languages simultaneously**:
@@ -15,31 +19,54 @@
 
 محرك التحقق الرسمي الذي يعمل بثلاث لغات في وقت واحد.
 
+### Why Polyglot? | なぜ多言語？ | لماذا متعدد اللغات؟
+
+**Traditional programming forces everyone to think in English.**  
+従来のプログラミングは全員に英語で考えることを強制する。  
+البرمجة التقليدية تجبر الجميع على التفكير باللغة الإنجليزية.
+
+**FORGE breaks this barrier:**
+- Ahmad can write `حالة_التحقق` and reason in Arabic
+- Japanese developers can use `検証状態` naturally  
+- English speakers use `VerificationState`
+- **All three coexist in the same codebase**
+
+This is not translation. This is **native multilingual reasoning**.
+
 ---
 
 ## البنية المعمارية | Architecture
 
-```
-┌─────────────────────────────────────────────────┐
-│  Application Code                                │
-│  (English/Japanese/Arabic identifiers)          │
-└─────────────────────────────────────────────────┘
-                    ↓
-┌─────────────────────────────────────────────────┐
-│  FORGE Verification Engine                       │
-│  ├─ BooleanKernel (NAND-only basis)            │
-│  ├─ DenseArrayVerifier (APL-inspired)          │
-│  ├─ Shannon Entropy Gates (H ≤ 0.20 nats)      │
-│  ├─ Proof Obligation Generator                  │
-│  └─ Safety Compliance Tracker                   │
-└─────────────────────────────────────────────────┘
-                    ↓
-┌─────────────────────────────────────────────────┐
-│  WORM-Sealed Audit Trail                        │
-│  証明義務 | Proof Obligations                    │
-│  التزام_الإثبات                                 │
-└─────────────────────────────────────────────────┘
-```
+See the [complete visual architecture diagram](docs/architecture.svg) above.
+
+### Six Core Components | 六つのコアコンポーネント | ستة مكونات أساسية
+
+1. **Boolean Kernel (NAND-only)**  
+   NANDのみのブール代数 | نواة منطقية قائمة على NAND  
+   Universal gate reduction — all logic → NAND
+
+2. **Neural Verifier (PyTorch)**  
+   ニューラル証明検証器 | مُحَقِّق الإثبات العصبي  
+   LSTM + Attention for proof verification
+
+3. **Dense Array Verifier (APL)**  
+   密配列検証エンジン | محرك التحقق من المصفوفات  
+   NAND cellular automaton transformations
+
+4. **Shannon Entropy Gate**  
+   エントロピー境界チェッカー | بوابة حد الإنتروبيا  
+   H = -Σ(p ln p) ≤ 0.20 nats constraint
+
+5. **Proof Obligation Generator**  
+   証明義務生成器 | مُولِّد التزامات الإثبات  
+   Cryptographic hash sealing (BLAKE3)
+
+6. **Tensor Constraint Checker**  
+   テンソル制約チェッカー | فاحص قيود الموتر  
+   Matrix properties: positive definiteness, eigenvalue bounds, norms
+
+**Data Flow:**  
+Application Code → FORGE Engine (6 components) → WORM-Sealed Audit Trail
 
 ---
 
