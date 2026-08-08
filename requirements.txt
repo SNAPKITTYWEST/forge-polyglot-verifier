@@ -1,0 +1,16 @@
+# FORGE - Polyglot Verification Engine
+# محرك التحقق متعدد اللغات
+
+# Core dependencies
+# No external dependencies required - pure Python stdlib
+# لا توجد تبعيات خارجية - مكتبة Python القياسية فقط
+
+# Testing (optional)
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Type checking (optional)
+mypy>=1.4.0
+
+# Linting (optional)
+ruff>=0.0.280
